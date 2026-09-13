@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "description": "Top-level IssueAnvil configuration.",
+  "type": "object",
+  "properties": {
+    "ai": {
+      "$ref": "#/$defs/AiConfig",
+      "default": {
+        "max_input_chars": 8000,
+        "model": null,
+        "provider": "none"
+      }
+    },
+    "duplicate_check": {
+      "$ref": "#/$defs/DuplicateCheckConfig",
+      "default": {
+        "enabled": true,
+        "label": "possible-duplicate",
+        "max_results": 3,
+        "threshold": 0.5
+      }
+    },
+    "issue_triage": {
+      "$ref": "#/$defs/IssueTriageConfig",
+      "default": {
+        "enabled": true,
+        "fallback_labels": [],
+        "max_labels": 5,
+        "rules": []
+      }
+    },
+    "pr_summary": {
+      "$ref": "#/$defs/PrSummaryConfig",
+      "default": {
+        "enabled": true,
+        "large_pr_lines": 500
+      }
+    },
+    "release_notes": {
+      "$ref": "#/$defs/ReleaseNotesConfig",
+      "default": {
+        "categories": [
+          {
+            "labels": [
+              "enhancement",
+              "feature"
+            ],
+            "title": "Features"
+          },
+          {
+            "labels": [
+              "bug"
+            ],
+            "title": "Bug fixes"
+          },
+          {
+            "labels": [
+              "documentation"
+            ],
+            "title": "Documentation"
+          }
+        ],
+        "enabled": true,
+        "exclude_labels": [
+          "skip-changelog"
+        ],
+        "uncategorized_title": "Other changes"
+      }
+    },
+    "version": {
+      "description": "Config format version. Must be `1`.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "$defs": {
+    "AiConfig": {
+      "description": "Optional AI assistance. Credentials never live here; they come from the\nenvironment (for example `OPENAI_API_KEY`).",
+      "type": "object",
+      "properties": {
+        "max_input_chars": {
+          "description": "Issue or PR text beyond this many characters is truncated before\nbeing sent to a provider.",
+          "type": "integer",
+          "format": "uint",
+          "default": 8000,
+          "minimum": 1
+        },
+        "model": {
+          "description": "Provider specific model name.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "provider": {
+          "$ref": "#/$defs/AiProviderKind",
+          "default": "none"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AiProviderKind": {
+      "type": "string",
+      "enum": [
+        "none",
+        "mock",
+        "openai"
+      ]
+    },
+    "DuplicateCheckConfig": {
+      "description": "Similarity based duplicate issue detection.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "label": {
+          "description": "Label added when at least one likely duplicate is found.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": "possible-duplicate"
+        },
+        "max_results": {
+          "description": "Maximum number of candidate duplicates to report.",
+          "type": "integer",
+          "format": "uint",
+          "default": 3,
+          "minimum": 1
+        },
+        "threshold": {
+          "description": "Minimum similarity score (0, 1] for an issue to be reported.",
+          "type": "number",
+          "format": "double",
+          "default": 0.5
+        }
+      },
+      "additionalProperties": false
+    },
+    "IssueTriageConfig": {
+      "description": "Keyword and pattern based issue labeling.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "fallback_labels": {
+          "description": "Labels applied when no rule matches.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_labels": {
+          "description": "Upper bound on labels added to a single issue.",
+          "type": "integer",
+          "format": "uint",
+          "default": 5,
+          "minimum": 1
+        },
+        "rules": {
+          "description": "Rules evaluated in order; every matching rule contributes its label.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LabelRule"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "LabelRule": {
+      "description": "Adds `label` when any keyword or pattern matches the selected fields.",
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "Which parts of the issue to inspect.",
+          "type": "array",
+          "default": [
+            "title",
+            "body"
+          ],
+          "items": {
+            "$ref": "#/$defs/MatchField"
+          }
+        },
+        "keywords": {
+          "description": "Case-insensitive whole-word (or whole-phrase) matches.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "label": {
+          "type": "string"
+        },
+        "patterns": {
+          "description": "Case-insensitive regular expressions (Rust `regex` syntax, linear time).",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ]
+    },
+    "MatchField": {
+      "type": "string",
+      "enum": [
+        "title",
+        "body"
+      ]
+    },
+    "PrSummaryConfig": {
+      "description": "Deterministic pull request summaries.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "large_pr_lines": {
+          "description": "PRs with at least this many changed lines are flagged as large.",
+          "type": "integer",
+          "format": "uint64",
+          "default": 500,
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "ReleaseCategory": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "labels"
+      ]
+    },
+    "ReleaseNotesConfig": {
+      "description": "Release notes and changelog drafting.",
+      "type": "object",
+      "properties": {
+        "categories": {
+          "description": "Sections in output order; a PR lands in the first matching section.",
+          "type": "array",
+          "default": [
+            {
+              "labels": [
+                "enhancement",
+                "feature"
+              ],
+              "title": "Features"
+            },
+            {
+              "labels": [
+                "bug"
+              ],
+              "title": "Bug fixes"
+            },
+            {
+              "labels": [
+                "documentation"
+              ],
+              "title": "Documentation"
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/ReleaseCategory"
+          }
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "exclude_labels": {
+          "description": "PRs carrying any of these labels are left out.",
+          "type": "array",
+          "default": [
+            "skip-changelog"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncategorized_title": {
+          "description": "Section title for PRs that match no category.",
+          "type": "string",
+          "default": "Other changes"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

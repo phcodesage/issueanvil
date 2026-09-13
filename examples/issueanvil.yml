@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../schema/issueanvil.schema.json
+#
+# Example IssueAnvil configuration. Copy to .github/issueanvil.yml.
+# Never put tokens or API keys in this file; they are read from the environment.
+version: 1
+
+issue_triage:
+  fallback_labels: [needs-triage]
+  max_labels: 3
+  rules:
+    - label: bug
+      keywords: [crash, panic, error, broken, regression]
+    - label: enhancement
+      keywords: [feature request, proposal]
+      patterns: ['^\[feature\]']
+      fields: [title]
+    - label: documentation
+      keywords: [docs, documentation, readme, typo]
+
+duplicate_check:
+  threshold: 0.5
+  max_results: 3
+  label: possible-duplicate
+
+pr_summary:
+  large_pr_lines: 400
+
+release_notes:
+  categories:
+    - title: Features
+      labels: [enhancement, feature]
+    - title: Bug fixes
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+  exclude_labels: [skip-changelog, dependencies]
+  uncategorized_title: Other changes
+
+ai:
+  provider: none

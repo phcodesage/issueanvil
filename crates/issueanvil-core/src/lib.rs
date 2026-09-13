@@ -3,6 +3,8 @@
 //! Contains everything that does not touch the process environment directly:
 //! configuration, GitHub event parsing, and the deterministic rules engine.
 
+pub mod config;
+
 /// Crate version, reported by the CLI.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
