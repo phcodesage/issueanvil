@@ -1,0 +1,17 @@
+# Secret scanning config for gitleaks (used by the CI secret-scan job).
+# Extends the default rules and allowlists only the intentionally fake
+# credentials used by redaction tests. Never add real values here.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake credentials in redaction tests"
+regexTarget = "match"
+regexes = [
+  '''ghp_FAKEtoken0123456789abcdefghijklmn''',
+  '''not-a-real-key-but-still-secret-42''',
+  '''ghp_abcdefghijklmnopqrstuvwxyz0123''',
+  '''github_pat_11ABCDEFG_abcdefghijklmnop''',
+  '''sk-proj-abcdefghijklmnopqrstuv''',
+  '''s3cr3t-value-123''',
+]
