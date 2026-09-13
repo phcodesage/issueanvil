@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/issueanvil-core", "crates/issueanvil-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/phcodesage/issueanvil"
+authors = ["IssueAnvil contributors"]
+
+[workspace.dependencies]
+issueanvil-core = { path = "crates/issueanvil-core", version = "0.1.0" }
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+regex = "1"
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "fmt"] }
+
+# dev
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true
