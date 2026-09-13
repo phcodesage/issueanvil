@@ -1,0 +1,88 @@
+name: IssueAnvil
+description: Deterministic issue triage, duplicate detection, pull request summaries and release notes.
+author: IssueAnvil contributors
+branding:
+  icon: tag
+  color: orange
+
+inputs:
+  command:
+    description: "One of: issue-triage, duplicate-check, pr-summary, release-notes."
+    required: true
+  config:
+    description: Path to the config file. Empty uses .github/issueanvil.yml when present, else built-in defaults.
+    required: false
+    default: ""
+  dry-run:
+    description: When "true" (the default), only print the plan. Applying is not implemented yet.
+    required: false
+    default: "true"
+  event:
+    description: Event payload path. Empty uses the event that triggered the workflow.
+    required: false
+    default: ""
+  candidates:
+    description: duplicate-check only. JSON file of existing issues.
+    required: false
+    default: ""
+  pulls:
+    description: release-notes only. JSON file of pull requests.
+    required: false
+    default: ""
+  release-title:
+    description: release-notes only. Heading for the notes, usually the tag.
+    required: false
+    default: ""
+  log-format:
+    description: "Log format: json or text."
+    required: false
+    default: json
+
+outputs:
+  plan-path:
+    description: Path to the JSON plan written by IssueAnvil.
+    value: ${{ steps.run.outputs.plan-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build IssueAnvil
+      shell: bash
+      env:
+        CARGO_TARGET_DIR: ${{ runner.temp }}/issueanvil-target
+      run: cargo build --release --locked --quiet --manifest-path "$GITHUB_ACTION_PATH/Cargo.toml" --bin issueanvil
+
+    - name: Run IssueAnvil
+      id: run
+      shell: bash
+      # Inputs are passed through the environment and never interpolated into
+      # the script, so untrusted values cannot inject shell commands.
+      env:
+        IA_BIN: ${{ runner.temp }}/issueanvil-target/release/issueanvil
+        IA_PLAN: ${{ runner.temp }}/issueanvil-plan.json
+        IA_COMMAND: ${{ inputs.command }}
+        IA_CONFIG: ${{ inputs.config }}
+        IA_DRY_RUN: ${{ inputs.dry-run }}
+        IA_EVENT: ${{ inputs.event }}
+        IA_CANDIDATES: ${{ inputs.candidates }}
+        IA_PULLS: ${{ inputs.pulls }}
+        IA_RELEASE_TITLE: ${{ inputs.release-title }}
+        IA_LOG_FORMAT: ${{ inputs.log-format }}
+      run: |
+        set -euo pipefail
+        case "$IA_COMMAND" in
+          issue-triage|duplicate-check|pr-summary|release-notes) ;;
+          *) echo "::error::Unsupported IssueAnvil command"; exit 1 ;;
+        esac
+
+        args=(--log-format "$IA_LOG_FORMAT" --output "$IA_PLAN")
+        if [[ -n "$IA_CONFIG" ]]; then args+=(--config "$IA_CONFIG"); fi
+        if [[ "$IA_DRY_RUN" != "true" ]]; then args+=(--apply); fi
+        args+=("$IA_COMMAND")
+        if [[ -n "$IA_EVENT" ]]; then args+=(--event "$IA_EVENT"); fi
+        if [[ -n "$IA_CANDIDATES" ]]; then args+=(--candidates "$IA_CANDIDATES"); fi
+        if [[ -n "$IA_PULLS" ]]; then args+=(--pulls "$IA_PULLS"); fi
+        if [[ -n "$IA_RELEASE_TITLE" ]]; then args+=(--title "$IA_RELEASE_TITLE"); fi
+
+        "$IA_BIN" "${args[@]}"
+        echo "plan-path=$IA_PLAN" >> "$GITHUB_OUTPUT"
