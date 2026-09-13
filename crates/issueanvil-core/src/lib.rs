@@ -7,6 +7,7 @@ pub mod config;
 pub mod event;
 pub mod plan;
 pub mod redact;
+pub mod rules;
 
 /// Crate version, reported by the CLI.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

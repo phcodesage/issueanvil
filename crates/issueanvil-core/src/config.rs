@@ -283,6 +283,15 @@ impl Config {
             if rule.keywords.iter().any(|k| k.trim().is_empty()) {
                 return invalid(format!("{at}.keywords must not contain blank entries"));
             }
+            if let Some(keyword) = rule
+                .keywords
+                .iter()
+                .find(|k| !k.chars().any(char::is_alphanumeric))
+            {
+                return invalid(format!(
+                    "{at}.keywords: {keyword:?} has no letters or digits and can never match"
+                ));
+            }
             for pattern in &rule.patterns {
                 compile_pattern(pattern)
                     .map_err(|e| ConfigError::Invalid(format!("{at}.patterns: {e}")))?;
@@ -418,6 +427,13 @@ mod tests {
         let e =
             err("version: 1\nissue_triage:\n  rules:\n    - label: bug\n      patterns: ['(']\n");
         assert!(e.contains("issue_triage.rules[0].patterns"), "{e}");
+    }
+
+    #[test]
+    fn rejects_keywords_without_words() {
+        let e =
+            err("version: 1\nissue_triage:\n  rules:\n    - label: bug\n      keywords: ['++']\n");
+        assert!(e.contains("can never match"), "{e}");
     }
 
     #[test]
