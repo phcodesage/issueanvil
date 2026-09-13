@@ -1,0 +1,50 @@
+[
+  {
+    "number": 10,
+    "title": "Add release notes command",
+    "labels": [{ "name": "enhancement" }],
+    "user": { "login": "alice" },
+    "merged_at": "2026-09-02T10:00:00Z",
+    "html_url": "https://github.com/octo-org/octo-repo/pull/10"
+  },
+  {
+    "number": 11,
+    "title": "Fix panic on empty issue body",
+    "labels": [{ "name": "bug" }, { "name": "enhancement" }],
+    "user": { "login": "bob" },
+    "merged_at": "2026-09-03T10:00:00Z",
+    "html_url": "https://github.com/octo-org/octo-repo/pull/11"
+  },
+  {
+    "number": 12,
+    "title": "Refactor event loading",
+    "labels": [],
+    "user": { "login": "alice" },
+    "merged_at": "2026-09-04T10:00:00Z",
+    "html_url": "https://github.com/octo-org/octo-repo/pull/12"
+  },
+  {
+    "number": 13,
+    "title": "Bump CI cache action",
+    "labels": [{ "name": "skip-changelog" }],
+    "user": { "login": "dependabot[bot]" },
+    "merged_at": "2026-09-05T10:00:00Z",
+    "html_url": "https://github.com/octo-org/octo-repo/pull/13"
+  },
+  {
+    "number": 14,
+    "title": "Abandoned experiment",
+    "labels": [{ "name": "enhancement" }],
+    "user": { "login": "carol" },
+    "merged_at": null,
+    "html_url": "https://github.com/octo-org/octo-repo/pull/14"
+  },
+  {
+    "number": 15,
+    "title": "Update README install steps",
+    "labels": [{ "name": "Documentation" }],
+    "user": { "login": "dave" },
+    "merged_at": "2026-09-06T10:00:00Z",
+    "html_url": "https://github.com/octo-org/octo-repo/pull/15"
+  }
+]

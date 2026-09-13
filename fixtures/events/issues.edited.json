@@ -1,0 +1,14 @@
+{
+  "action": "edited",
+  "changes": { "title": { "from": "Docs question" } },
+  "issue": {
+    "number": 43,
+    "title": "Docs question about the README install section",
+    "body": null,
+    "state": "open",
+    "labels": [{ "id": 10, "name": "documentation", "color": "0075ca" }],
+    "html_url": "https://github.com/octo-org/octo-repo/issues/43"
+  },
+  "repository": { "full_name": "octo-org/octo-repo" },
+  "sender": { "login": "octocat" }
+}

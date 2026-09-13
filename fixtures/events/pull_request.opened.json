@@ -1,0 +1,24 @@
+{
+  "action": "opened",
+  "number": 7,
+  "pull_request": {
+    "id": 3001,
+    "number": 7,
+    "state": "open",
+    "title": "Add duplicate detection threshold option",
+    "body": "Adds a configurable similarity threshold.\n\nCloses #17",
+    "user": { "login": "contributor", "id": 2, "type": "User" },
+    "labels": [{ "id": 11, "name": "enhancement", "color": "a2eeef" }],
+    "draft": false,
+    "additions": 120,
+    "deletions": 30,
+    "changed_files": 6,
+    "commits": 3,
+    "base": { "ref": "main", "sha": "0000000000000000000000000000000000000001" },
+    "head": { "ref": "feature/dup-threshold", "sha": "0000000000000000000000000000000000000002" },
+    "merged_at": null,
+    "html_url": "https://github.com/octo-org/octo-repo/pull/7"
+  },
+  "repository": { "full_name": "octo-org/octo-repo", "private": false },
+  "sender": { "login": "contributor" }
+}

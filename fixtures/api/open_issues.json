@@ -1,0 +1,35 @@
+[
+  {
+    "number": 17,
+    "title": "Crash when loading config file with tab characters",
+    "body": "The CLI panics with a YAML error if the config file uses tab characters for indentation.",
+    "state": "open",
+    "labels": [{ "name": "bug" }],
+    "html_url": "https://github.com/octo-org/octo-repo/issues/17"
+  },
+  {
+    "number": 30,
+    "title": "Add dark mode screenshots to the docs",
+    "body": "The documentation site should show dark mode screenshots.",
+    "state": "open",
+    "labels": [{ "name": "documentation" }],
+    "html_url": "https://github.com/octo-org/octo-repo/issues/30"
+  },
+  {
+    "number": 42,
+    "title": "App crash when loading config with tab characters",
+    "body": "Same issue as the triggering event; must never match itself.",
+    "state": "open",
+    "labels": [],
+    "html_url": "https://github.com/octo-org/octo-repo/issues/42"
+  },
+  {
+    "number": 7,
+    "title": "Add duplicate detection threshold option",
+    "body": "Pull requests are returned by the issues API and must be ignored.",
+    "state": "open",
+    "labels": [],
+    "html_url": "https://github.com/octo-org/octo-repo/pull/7",
+    "pull_request": { "url": "https://api.github.com/repos/octo-org/octo-repo/pulls/7" }
+  }
+]

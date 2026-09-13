@@ -4,6 +4,9 @@
 //! configuration, GitHub event parsing, and the deterministic rules engine.
 
 pub mod config;
+pub mod event;
+pub mod plan;
+pub mod redact;
 
 /// Crate version, reported by the CLI.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

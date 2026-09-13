@@ -1,0 +1,24 @@
+{
+  "action": "opened",
+  "issue": {
+    "id": 2001,
+    "node_id": "I_kwDOAAAABc4AAAAB",
+    "number": 42,
+    "title": "App crash when loading config with tab characters",
+    "body": "Running `issueanvil issue-triage` panics with an error when the YAML config file contains tab characters.\n\nSteps to reproduce:\n1. Indent the config with a tab\n2. Run the command",
+    "state": "open",
+    "labels": [],
+    "user": { "login": "octocat", "id": 1, "type": "User" },
+    "html_url": "https://github.com/octo-org/octo-repo/issues/42",
+    "created_at": "2026-09-01T12:00:00Z",
+    "updated_at": "2026-09-01T12:00:00Z"
+  },
+  "repository": {
+    "id": 1,
+    "name": "octo-repo",
+    "full_name": "octo-org/octo-repo",
+    "private": false,
+    "default_branch": "main"
+  },
+  "sender": { "login": "octocat", "id": 1, "type": "User" }
+}
