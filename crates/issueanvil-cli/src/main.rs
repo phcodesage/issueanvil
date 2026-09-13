@@ -1,11 +1,25 @@
+//! `issueanvil` command-line interface.
+
+mod args;
+mod logging;
+mod run;
+
+use std::process::ExitCode;
+
 use clap::Parser;
 
-/// Automate issue triage, duplicate detection, PR summaries and release notes.
-#[derive(Debug, Parser)]
-#[command(name = "issueanvil", version = issueanvil_core::VERSION)]
-struct Cli {}
-
-fn main() -> anyhow::Result<()> {
-    let _cli = Cli::parse();
-    Ok(())
+fn main() -> ExitCode {
+    let cli = args::Cli::parse();
+    logging::init(cli.log_format, cli.verbose);
+    match run::run(&cli) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(err) => {
+            let message = issueanvil_core::redact::redact_values(
+                &format!("{err:#}"),
+                &logging::secret_values(),
+            );
+            eprintln!("error: {message}");
+            ExitCode::FAILURE
+        }
+    }
 }
